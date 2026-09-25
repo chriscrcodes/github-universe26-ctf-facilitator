@@ -21,11 +21,11 @@ jobs:
       - name: Reset board
         env:
           BOARD_URL: ${{ vars.BOARD_URL }}
-          BOARD_OPERATOR_KEY: ${{ secrets.BOARD_OPERATOR }}
+          BOARD_OPERATOR_KEY: ${{ secrets.BOARD_OPERATOR_KEY }}
           RESET_CONFIRMATION: ${{ inputs.confirmation }}
         run: |
           if [[ -z "$BOARD_OPERATOR_KEY" ]]; then
-            echo "::error::The BOARD_OPERATOR secret is not configured."
+            echo "::error::The BOARD_OPERATOR_KEY secret is not configured."
             exit 1
           fi
           bash facilitator/facilitator-kit/cloudflare/reset-board.sh

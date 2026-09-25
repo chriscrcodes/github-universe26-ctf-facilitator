@@ -15,5 +15,5 @@
 - `reset-board.sh` deletes every team record; announce it first. To run it in
    GitHub Actions, use **Actions > Reset board > Run workflow** and enter `RESET`
    as the confirmation. The workflow uses the `BOARD_URL` repository variable
-   and `BOARD_OPERATOR` repository secret.
+   and `BOARD_OPERATOR_KEY` repository secret.
 - Rotate exposed credentials and retire board access after the event.
