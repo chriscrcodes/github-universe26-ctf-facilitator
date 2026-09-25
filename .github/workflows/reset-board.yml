@@ -1,0 +1,31 @@
+name: Reset board
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type RESET to delete every team record
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  reset-board:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Reset board
+        env:
+          BOARD_URL: ${{ vars.BOARD_URL }}
+          BOARD_OPERATOR_KEY: ${{ secrets.BOARD_OPERATOR }}
+          RESET_CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          if [[ -z "$BOARD_OPERATOR_KEY" ]]; then
+            echo "::error::The BOARD_OPERATOR secret is not configured."
+            exit 1
+          fi
+          bash facilitator/facilitator-kit/cloudflare/reset-board.sh
