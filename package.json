@@ -1,0 +1,24 @@
+{
+  "name": "github-universe26-ctf-facilitator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Universe workshop board and facilitator operations",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "board/server",
+    "board/worker"
+  ],
+  "scripts": {
+    "board:local": "npm --workspace @github-universe26/board-server start -- --local",
+    "board:reset": "bash facilitator/facilitator-kit/cloudflare/reset-board.sh",
+    "board:check": "bash facilitator/facilitator-kit/cloudflare/check-board.sh",
+    "board:deploy": "bash facilitator/facilitator-kit/cloudflare/deploy-board.sh",
+    "load:board": "node scripts/load-board.mjs",
+    "test": "node --test test/*.test.mjs board/server/test/*.test.js board/web/*.test.mjs board/worker/test/*.test.js"
+  },
+  "devDependencies": {
+    "better-sqlite3": "^11.8.1"
+  }
+}

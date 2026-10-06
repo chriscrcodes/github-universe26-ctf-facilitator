@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-: "${WORKSHOP_REPO:?Set WORKSHOP_REPO to the participant repository path.}"
-cd "$WORKSHOP_REPO/board/worker"
+facilitator_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+cd "$facilitator_root/board/worker"
 npx --no-install wrangler whoami
 printf 'Apply remote D1 migrations and deploy the configured Worker. Type DEPLOY: '
 read -r confirmation

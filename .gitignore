@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+.wrangler/
+.dev.vars
+.dev.vars.*
+*.log
+.board-outbox.log
