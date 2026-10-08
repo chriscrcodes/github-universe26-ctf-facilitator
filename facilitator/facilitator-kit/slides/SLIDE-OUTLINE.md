@@ -12,7 +12,7 @@ Do not display secrets, exploit inputs, flags, or participant identifiers.
 | --- | --- | --- |
 | 0-3 | Discovery | Participants recruit Blue, Red, and Green with Squad. |
 | 3-8 | Implementation | Blue integrates the explicitly authorized synthetic prototype. |
-| 8-10 | Exposure and delivery | Participants observe fictitious unpublished records and authorize push. |
+| 8-10 | Normal search and delivery | Participants record city result counts and authorize push. |
 | 10-16 | Review | Red explains code while CodeQL runs; inspect the exact-commit finding. |
 | 16-19 | Approval | Green proposes an exact patch; participants explain and approve it. |
 | 19-25 | Correction | Blue implements the approved patch and verifies locally. |

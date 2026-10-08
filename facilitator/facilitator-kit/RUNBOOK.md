@@ -23,7 +23,11 @@ description: "Preparation and recovery for local and deployed workshop boards."
 
 ### During and After
 
-- Participants recruit their team, review evidence, approve patches, and authorize phases.
+- Participants recruit and approve their own team. Wait for the roster to be
+   presented and created before they run `npm run workshop:start`.
+- Participants run `squad doctor` manually in Terminal 2 before startup. After
+   startup and Blue's integration, return them to the browser for ordinary city
+   searches and listing counts; the supplied challenge input comes in Step 2.
 - Board outages do not block the exercise: local evidence is authoritative.
 - At minute 16, without the exact-commit initial alert, stop scored progression
    and keep main unchanged. Continue source explanation and resume after the alert.

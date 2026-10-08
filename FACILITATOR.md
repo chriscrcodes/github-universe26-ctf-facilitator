@@ -37,9 +37,11 @@ Do not expose the deliberately vulnerable training app as a public website.
   not proof that each repository can run CodeQL. Verify the actual setup mode
   and push triggers rather than enabling CodeQL during the session.
 1. Validate Node.js 22, dependencies, pinned Squad, `gh` and Copilot access.
-  Leave recruitment to the participant. After recruitment,
-  `npm run workshop:start` adopts role contracts, runs `squad doctor`,
-  registers and launches the app; it never authorizes delivery or phases.
+  Leave recruitment to the participant. Wait until Squad presents and creates
+  the approved roster. The participant runs `squad doctor` manually in a second
+  terminal; only after it passes should they run `npm run workshop:start`, which
+  adopts role contracts, registers and launches the app. Startup never
+  authorizes delivery or phases.
 1. Verify normal searches, the supplied synthetic exposure and the bound-query
   correction through the real app. Preserve details, partners and other filters.
 1. Validate the mapping among EMU login, repository, board `teamId` and
@@ -57,12 +59,17 @@ Do not expose the deliberately vulnerable training app as a public website.
 | --- | --- |
 | 0-3 | Discover Squad and recruit Blue, Red and Green |
 | 3-8 | Blue integrates the authorized supplied prototype |
-| 8-10 | Participant observes synthetic exposure, reviews and authorizes push |
+| 8-10 | Participant records normal city result counts, reviews and authorizes push |
 | 10-16 | Red explains source while CodeQL runs; participant reviews the alert |
 | 16-19 | Green proposes the patch; participant explains and approves it |
 | 19-25 | Blue applies the approved correction; local verification passes |
 | 25-28 | Participant reviews and authorizes corrected delivery |
 | 28-30 | Review final CodeQL evidence if available and debrief |
+
+Wait for the participant to approve and create the Squad team before asking
+them to start the app. After Blue's change is restarted, direct the participant
+back to the browser interface to record how many listings each city returns.
+The supplied challenge input belongs in Step 2, not the initial search activity.
 
 Project the board instead of asking participants to keep a separate board tab
 open. Use one Squad conversation plus the app and GitHub evidence tabs.
