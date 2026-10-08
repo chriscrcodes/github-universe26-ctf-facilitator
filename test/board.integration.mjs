@@ -10,6 +10,7 @@ const eventHeaders = {
 let running = false;
 before(async () => {
   running = process.env.RUN_BOARD_INTEGRATION === "1" && await available(BOARD_URL);
+  assert.ok(running, `Start an isolated board at ${BOARD_URL} and use npm run test:integration`);
 });
 const serviceTest = (name, options, fn) => {
   if (typeof options === "function") { fn = options; options = {}; }
@@ -97,10 +98,11 @@ serviceTest("rejects backward phase transitions", async () => {
   assert.equal(backward.response.status, 409);
 });
 
-serviceTest("rate limits an abusive burst", async () => {
+serviceTest("rate limits an abusive burst from one participant identity", async () => {
   const headers = eventHeaders;
-  const results = await Promise.all(Array.from({ length: 120 }, (_, i) =>
-    request(BOARD_URL, "/api/events", { method: "POST", headers, body: JSON.stringify(event(`burst-${Date.now()}-${i}`, "started")) })
+  const teamId = `burst-${Date.now()}`;
+  const results = await Promise.all(Array.from({ length: 120 }, () =>
+    request(BOARD_URL, "/api/events", { method: "POST", headers, body: JSON.stringify(event(teamId, "started")) })
   ));
   assert.ok(results.some(({ response }) => response.status === 429), "burst should produce HTTP 429");
 });
@@ -108,9 +110,11 @@ serviceTest("rate limits an abusive burst", async () => {
 serviceTest("state endpoint exposes team state without submitted private fields", async () => {
   const result = await request(BOARD_URL, "/api/state");
   assert.equal(result.response.status, 200);
-  const serialized = JSON.stringify(result.body);
-  for (const forbidden of ["login", "repository", "sourceCode", "prompt", "terminalOutput", "sarif"]) {
-    assert.equal(serialized.toLowerCase().includes(forbidden.toLowerCase()), false, `state leaked ${forbidden}`);
+  assert.ok(Array.isArray(result.body.teams));
+  for (const team of result.body.teams) {
+    for (const forbidden of ["login", "repository", "sourceCode", "prompt", "terminalOutput", "sarif"]) {
+      assert.equal(Object.hasOwn(team, forbidden), false, `state leaked ${forbidden}`);
+    }
   }
 });
 

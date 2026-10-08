@@ -14,11 +14,21 @@ description: "Preparation and recovery for local and deployed workshop boards."
    Never put either in slides, chat, source files, or shell history.
 3. Privately distribute `BOARD_URL`, `BOARD_TOKEN`, and the session identifier.
 4. Confirm each participant uses an individual private repository and Codespace.
+5. Follow the [preflight checklist](../../FACILITATOR.md#preflight-checklist):
+   verify CodeQL in every repository, pilot the supplied synthetic prototype
+   and correction, validate participant identity mapping and measure scan latency.
+6. Reset or isolate storage per session and confirm `/api/state` is empty.
+   D1 team records are globally keyed; changing the session ID alone does not
+   remove old records or release capacity.
 
 ### During and After
 
 - Participants recruit their team, review evidence, approve patches, and authorize phases.
 - Board outages do not block the exercise: local evidence is authoritative.
+- At minute 16, without the exact-commit initial alert, stop scored progression
+   and keep main unchanged. Continue source explanation and resume after the alert.
+- At minute 30, distinguish local correction delivered from CodeQL confirmed.
+   Pending or failed analysis never counts as completion.
 - `reset-board.sh` deletes every team record; announce it first. To run it in
    GitHub Actions, use **Actions > Reset board > Run workflow** and enter `RESET`
    as the confirmation. The workflow uses the `BOARD_URL` repository variable

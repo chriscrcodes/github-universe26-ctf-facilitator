@@ -10,29 +10,84 @@ Squad 0.13.1, Copilot access, `gh` authentication, and repository permissions
 before the 30-minute exercise. Participants recruit Blue, Red, and Green during
 the exercise. Do not preselect their next tasks or overwrite learned histories.
 
-CodeQL Default Setup requires supported repository licensing and organization
-policy, with permission to configure code scanning. The participant enables
-it at `Settings/security_analysis > CodeQL analysis > Set up > Default`.
-There is no repository-managed security workflow or CI board secret to install.
+CodeQL is already configured before participants start. Verify supported
+licensing, organization policy, JavaScript coverage and a completed successful
+analysis in every participant repository. For Default Setup, organizers use
+`Settings/security_analysis > CodeQL analysis > Set up > Default` before the
+timer. There is no repository-managed security workflow or CI board secret to install.
 
 > [!IMPORTANT]
-> Pilot the exact participant template and Default Setup in a disposable
-> authorized repository before scheduling the workshop. This checkout does
-> not guarantee that Blue's eventual delivery contains a SQL injection finding.
-> Never ask Blue to deliberately introduce one. A safe delivery with no finding
-> is valid; the correction milestones must not be fabricated for that outcome.
-> Reference material can support discussion, not substitute for scan evidence.
+> Pilot the exact supplied prototype and event CodeQL configuration in an
+> authorized disposable repository. Blue integrates that prototype only with
+> explicit participant authorization for the isolated synthetic challenge.
+> Do not rely on a model-generated mistake or ask Blue to invent another flaw.
+> Verify an open `js/sql-injection` finding on the initial pushed SHA and the
+> same alert fixed on the corrected SHA. A completed scan with no matching
+> finding is a baseline problem, not a completed exercise. Reference material
+> supports discussion but cannot substitute for exact-commit scan evidence.
 
-The timer budgets 3 minutes for discovery, 9 for delivery, 8 for review, 8 for
-correction, and 2 for debrief. GitHub queue and scan time is not guaranteed.
-If analysis is pending when time ends, retain that status and resume later.
+Keep app access on localhost or private Codespaces port forwarding. Use only
+the seeded fictitious records, never credentials or real customer data.
+Do not expose the deliberately vulnerable training app as a public website.
+
+### Preflight Checklist
+
+1. Confirm each repository namespace, participant push/API access and Actions
+  runner eligibility. EMU and organization ownership are event assumptions,
+  not proof that each repository can run CodeQL. Verify the actual setup mode
+  and push triggers rather than enabling CodeQL during the session.
+1. Validate Node.js 22, dependencies, pinned Squad, `gh` and Copilot access.
+  Leave recruitment to the participant. After recruitment,
+  `npm run workshop:start` adopts role contracts, runs `squad doctor`,
+  registers and launches the app; it never authorizes delivery or phases.
+1. Verify normal searches, the supplied synthetic exposure and the bound-query
+  correction through the real app. Preserve details, partners and other filters.
+1. Validate the mapping among EMU login, repository, board `teamId` and
+  `BOARD_SESSION_ID`. Do not infer the GitHub login from a shortened board ID.
+1. Reset or isolate board storage before each session. D1 records and capacity
+  remain globally keyed by `teamId`; changing only the session ID does not
+  clear old records. Confirm `/api/state` is empty before admitting participants.
+1. Rehearse near 74 concurrent participants, including starts and board reads.
+  Measure initial and corrected scan tail latency using the exact template;
+  a local board load test is not a CodeQL capacity test.
+
+### Timed Flow and Recovery
+
+| Minutes | Activity |
+| --- | --- |
+| 0-3 | Discover Squad and recruit Blue, Red and Green |
+| 3-8 | Blue integrates the authorized supplied prototype |
+| 8-10 | Participant observes synthetic exposure, reviews and authorizes push |
+| 10-16 | Red explains source while CodeQL runs; participant reviews the alert |
+| 16-19 | Green proposes the patch; participant explains and approves it |
+| 19-25 | Blue applies the approved correction; local verification passes |
+| 25-28 | Participant reviews and authorizes corrected delivery |
+| 28-30 | Review final CodeQL evidence if available and debrief |
+
+Project the board instead of asking participants to keep a separate board tab
+open. Use one Squad conversation plus the app and GitHub evidence tabs.
+Ask the participant to name the untrusted input, unsafe SQL construction,
+PUBLIC predicate bypass and why binding makes input data rather than syntax.
+An agent answer or `--reviewed` flag alone does not prove understanding.
+
+At minute 16, without the matching open initial finding, stop scored progression.
+Continue explanation and debrief, but do not modify `main`, approve remediation
+or publish the review milestone. Resume when the exact-commit finding arrives.
+Calibrate this provisional cutoff from rehearsal measurements. Distinguish
+queued analysis, failed analysis, inaccessible API and completed analysis without
+the expected finding; they require different recovery actions.
+
+At minute 30, a correction may be locally verified and pushed while the final
+scan is pending. Report "Correction delivered, CodeQL pending", not completion.
+Resume review after the analysis finishes; never dismiss an alert or alter scan
+settings to manufacture completion. GitHub queue and scan time is not guaranteed.
 
 ## Milestone Reference
 
 | CLI identifier | Meaning | Required evidence |
 | --- | --- | --- |
 | `started` | Team registered | Participant registration |
-| `red` | Initial delivery | Normal public search checks and pushed `main` |
+| `red` | Initial challenge delivery | Normal search, exact synthetic exposure receipt and pushed `main` |
 | `purple` | Security review | Actual CodeQL finding reviewed by the participant |
 | `green` | Verified correction | Approved scope and passing local verification |
 | `blue` | Corrected delivery | Regression evidence and pushed correction |

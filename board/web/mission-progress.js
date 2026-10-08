@@ -25,25 +25,25 @@ export const PHASE_DETAILS = {
   red: {
     squad: "Blue",
     title: "Initial delivery",
-    shortLabel: "Blue · Delivery",
-    goal: "Public city search runs locally and is pushed to main.",
+    shortLabel: "Initial delivery",
+    goal: "The supplied synthetic exposure is verified locally and pushed to main.",
   },
   purple: {
     squad: "Red",
     title: "CodeQL review",
-    shortLabel: "Red · Review",
+    shortLabel: "Alert explained",
     goal: "The participant reviewed an actual CodeQL finding and Red's impact analysis.",
   },
   green: {
     squad: "Blue",
     title: "Verified correction",
-    shortLabel: "Blue · Correction",
+    shortLabel: "Fix verified",
     goal: "Blue implemented Green's approved patch and local verification passed.",
   },
   blue: {
     squad: "Blue",
     title: "Corrected delivery",
-    shortLabel: "Blue · Shipped",
+    shortLabel: "Fix delivered",
     goal: "The corrected commit is pushed; completion waits for CodeQL fixed evidence.",
   },
 };

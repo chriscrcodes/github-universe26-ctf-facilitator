@@ -46,5 +46,19 @@ The [facilitator kit](facilitator/facilitator-kit/README.md) contains slides
 and Cloudflare scripts. The existing **Reset board** GitHub Actions workflow
 remains here and uses the operator key from this repository's secrets.
 
-The archived E2E rehearsal remains explicitly skipped because its old flow
-required exploitation and a graded quiz; it is not a hosted CodeQL pilot.
+## Tests
+
+`npm test` runs the local board, worker and operator suites without a running
+service. External checks run separately:
+
+```bash
+BOARD_URL=http://127.0.0.1:8080 npm run test:integration
+```
+
+Use an isolated rehearsal board with the matching `BOARD_SESSION_ID` and
+reporter token already configured in your terminal. These checks create teams
+and send a rate-limit probe. If `BOARD_OPERATOR_KEY` is configured, they also
+reset the entire board; never run them against an active workshop. A missing
+board fails the suite rather than silently skipping it. The operator reset
+check is skipped when its key is not configured. These tests are not a hosted
+CodeQL pilot.

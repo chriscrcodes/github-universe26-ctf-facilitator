@@ -16,7 +16,8 @@
     "board:check": "bash facilitator/facilitator-kit/cloudflare/check-board.sh",
     "board:deploy": "bash facilitator/facilitator-kit/cloudflare/deploy-board.sh",
     "load:board": "node scripts/load-board.mjs",
-    "test": "node --test test/*.test.mjs board/server/test/*.test.js board/web/*.test.mjs board/worker/test/*.test.js"
+    "test": "node --test test/*.test.mjs board/server/test/*.test.js board/web/*.test.mjs board/worker/test/*.test.js",
+    "test:integration": "RUN_BOARD_INTEGRATION=1 node --test test/*.integration.mjs"
   },
   "devDependencies": {
     "better-sqlite3": "^11.8.1"

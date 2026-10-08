@@ -19,7 +19,7 @@ export const ARCADE_LEVELS = {
   red: {
     level: 1,
     label: PHASE_DETAILS.red.title,
-    cue: "Public search on main",
+    cue: "Challenge on main",
     platform: { left: 9, width: 66, top: 76 },
     x: 42, y: 69.5, formation: { width: 58, height: 9, maxColumns: 12, fillRows: true },
   },

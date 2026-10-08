@@ -35,6 +35,16 @@ test("legacy color identifiers now describe delivery milestones without an attac
   assert.doesNotMatch(boardHtml, /Break it|Reproduce the flaw|Mentor|quiz/);
 });
 
+test("milestone labels describe evidence rather than agent colors", () => {
+  assert.equal(PHASE_DETAILS.red.shortLabel, "Initial delivery");
+  assert.equal(PHASE_DETAILS.purple.shortLabel, "Alert explained");
+  assert.equal(PHASE_DETAILS.green.shortLabel, "Fix verified");
+  assert.equal(PHASE_DETAILS.blue.shortLabel, "Fix delivered");
+  assert.match(PHASE_DETAILS.red.goal, /supplied synthetic exposure/);
+  assert.match(boardHtml, /Challenge on main/);
+  assert.doesNotMatch(boardHtml, /Public search on main/);
+});
+
 test("the room board reports collective progress without a speed ranking", () => {
   assert.match(boardHtml, /id="collective-investigating"/);
   assert.match(boardHtml, /id="collective-fixing"/);
