@@ -33,4 +33,16 @@ test("facilitator pages have metadata, working local links and required presenta
     }
   }
   await access(new URL("facilitator/Universe%202026%20Presentation%20Template.potx", root));
+
+  const facilitator = await read("FACILITATOR.md");
+  const runbook = await read("facilitator/facilitator-kit/RUNBOOK.md");
+  for (const content of [facilitator, runbook]) {
+    assert.ok(content.indexOf("squad doctor") < content.indexOf("Terminal 2"));
+    assert.ok(content.indexOf("Terminal 2") < content.indexOf("/model"));
+    assert.ok(content.indexOf("/model") < content.indexOf("npm run workshop:start"));
+    assert.match(content, /npm` commands in Terminal 1|`npm` commands\s+stay in Terminal 1/);
+    assert.match(content, /answer No/);
+    assert.match(content, /❯ Yes, hire this team/);
+    assert.match(content, /answer `node app`/);
+  }
 });

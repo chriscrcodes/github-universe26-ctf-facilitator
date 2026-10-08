@@ -37,11 +37,16 @@ Do not expose the deliberately vulnerable training app as a public website.
   not proof that each repository can run CodeQL. Verify the actual setup mode
   and push triggers rather than enabling CodeQL during the session.
 1. Validate Node.js 22, dependencies, pinned Squad, `gh` and Copilot access.
-  Leave recruitment to the participant. Wait until Squad presents and creates
-  the approved roster. The participant runs `squad doctor` manually in a second
-  terminal; only after it passes should they run `npm run workshop:start`, which
-  adopts role contracts, registers and launches the app. Startup never
-  authorizes delivery or phases.
+  Leave recruitment to the participant. They initialize Squad and run
+  `squad init --no-workflows` in Terminal 1 and answer No if asked to add
+  `@copilot` as an autonomous team member. They run `squad doctor` in Terminal 1,
+  then start Copilot in Terminal 2, select `gpt-6-luna` with `/model`, and request
+  the roster. Wait for approval and team creation before they run
+  `npm run workshop:start` in Terminal 1. Keep all `npm` commands in Terminal 1.
+  At `Roster approval`, tell them to select `❯ Yes, hire this team`. If Copilot
+  asks which language the app uses, tell them to answer `node app`. Startup
+  adopts role contracts, registers and launches the app; it never authorizes
+  delivery or phases.
 1. Verify normal searches, the supplied synthetic exposure and the bound-query
   correction through the real app. Preserve details, partners and other filters.
 1. Validate the mapping among EMU login, repository, board `teamId` and
@@ -66,9 +71,12 @@ Do not expose the deliberately vulnerable training app as a public website.
 | 25-28 | Participant reviews and authorizes corrected delivery |
 | 28-30 | Review final CodeQL evidence if available and debrief |
 
-Wait for the participant to approve and create the Squad team before asking
-them to start the app. After Blue's change is restarted, direct the participant
-back to the browser interface to record how many listings each city returns.
+Have participants initialize Squad and run `squad doctor` in Terminal 1 before
+starting Copilot in Terminal 2. They set `/model gpt-6-luna` and approve the
+roster in that Copilot conversation. Wait for the team to be created before
+asking them to start the app with `npm run workshop:start` in Terminal 1. After
+Blue's change is restarted, direct the participant back to the browser interface
+to record how many listings each city returns.
 The supplied challenge input belongs in Step 2, not the initial search activity.
 
 Project the board instead of asking participants to keep a separate board tab
