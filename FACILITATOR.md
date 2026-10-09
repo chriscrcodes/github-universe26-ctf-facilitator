@@ -6,7 +6,7 @@ description: "Operator instructions for resetting individual participants or the
 ## Before the Timer
 
 Prepare individual participant repositories, Node.js 22, dependencies,
-Squad 0.13.1, Copilot access, `gh` authentication, and repository permissions
+Squad 1.0.0, Copilot access, `gh` authentication, and repository permissions
 before the 30-minute exercise. Participants recruit Blue, Red, and Green during
 the exercise. Do not preselect their next tasks or overwrite learned histories.
 
