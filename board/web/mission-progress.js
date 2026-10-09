@@ -26,7 +26,7 @@ export const PHASE_DETAILS = {
     squad: "Blue",
     title: "Initial delivery",
     shortLabel: "Initial delivery",
-    goal: "The supplied synthetic exposure is verified locally and pushed to main.",
+    goal: "The supplied synthetic exposure is verified locally for public search.",
   },
   purple: {
     squad: "Red",

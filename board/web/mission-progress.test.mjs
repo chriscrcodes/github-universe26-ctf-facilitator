@@ -37,11 +37,14 @@ test("legacy color identifiers now describe delivery milestones without an attac
 
 test("milestone labels describe evidence rather than agent colors", () => {
   assert.equal(PHASE_DETAILS.red.shortLabel, "Initial delivery");
+  assert.equal(ARCADE_LEVELS.red.cue, "Public search");
   assert.equal(PHASE_DETAILS.purple.shortLabel, "Alert explained");
   assert.equal(PHASE_DETAILS.green.shortLabel, "Fix verified");
   assert.equal(PHASE_DETAILS.blue.shortLabel, "Fix delivered");
   assert.match(PHASE_DETAILS.red.goal, /supplied synthetic exposure/);
-  assert.match(boardHtml, /Challenge on main/);
+  assert.match(boardHtml, /Public search/);
+  assert.doesNotMatch(PHASE_DETAILS.red.goal, /main/i);
+  assert.doesNotMatch(ARCADE_LEVELS.red.cue, /main/i);
   assert.doesNotMatch(boardHtml, /Public search on main/);
 });
 

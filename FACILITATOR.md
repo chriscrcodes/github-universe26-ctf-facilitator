@@ -38,11 +38,11 @@ Do not expose the deliberately vulnerable training app as a public website.
   and push triggers rather than enabling CodeQL during the session.
 1. Validate Node.js 22, dependencies, pinned Squad, `gh` and Copilot access.
   Leave recruitment to the participant. They initialize Squad and run
-  `squad init --no-workflows` in Terminal 1 and answer No if asked to add
-  `@copilot` as an autonomous team member. They run `squad doctor` in Terminal 1,
-  then start Copilot in Terminal 2, select `gpt-6-luna` with `/model`, and request
+  `squad init --no-workflows` in 🖥️ Terminal 1 and answer No if asked to add
+  `@copilot` as an autonomous team member. They run `squad doctor` in 🖥️ Terminal 1,
+  then start Copilot in 🤖 Terminal 2, select `gpt-6-luna` with `/model`, and request
   the roster. Wait for approval and team creation before they run
-  `npm run workshop:start` in Terminal 1. Keep all `npm` commands in Terminal 1.
+  `npm run workshop:start` in 🖥️ Terminal 1. Keep all `npm` commands in 🖥️ Terminal 1.
   At `Roster approval`, tell them to select `❯ Yes, hire this team`. If Copilot
   asks which language the app uses, tell them to answer `node app`. Startup
   adopts role contracts, registers and launches the app; it never authorizes
@@ -71,10 +71,10 @@ Do not expose the deliberately vulnerable training app as a public website.
 | 25-28 | Participant reviews and authorizes corrected delivery |
 | 28-30 | Review final CodeQL evidence if available and debrief |
 
-Have participants initialize Squad and run `squad doctor` in Terminal 1 before
-starting Copilot in Terminal 2. They set `/model gpt-6-luna` and approve the
+Have participants initialize Squad and run `squad doctor` in 🖥️ Terminal 1 before
+starting Copilot in 🤖 Terminal 2. They set `/model gpt-6-luna` and approve the
 roster in that Copilot conversation. Wait for the team to be created before
-asking them to start the app with `npm run workshop:start` in Terminal 1. After
+asking them to start the app with `npm run workshop:start` in 🖥️ Terminal 1. After
 Blue's change is restarted, direct the participant back to the browser interface
 to record how many listings each city returns.
 The supplied challenge input belongs in Step 2, not the initial search activity.

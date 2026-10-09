@@ -23,16 +23,16 @@ description: "Preparation and recovery for local and deployed workshop boards."
 
 ### During and After
 
-- Participants initialize Squad and run `squad doctor` in Terminal 1. They then
-   open Terminal 2, start Copilot, select `gpt-6-luna` with `/model`, and ask
+- Participants initialize Squad and run `squad doctor` in 🖥️ Terminal 1. They then
+   open 🤖 Terminal 2, start Copilot, select `gpt-6-luna` with `/model`, and ask
    Squad to create the roster. If prompted during initialization, they answer No
    to adding `@copilot` as an autonomous member and do not add other workshop
    specialists.
 - At `Roster approval`, participants select `❯ Yes, hire this team`. If asked
    which language the app uses, they answer `node app`.
 - Wait until the participant approves the roster and Squad creates the team
-   before they run `npm run workshop:start` in Terminal 1. All `npm` commands
-   stay in Terminal 1. After startup and Blue's integration, return them to the
+   before they run `npm run workshop:start` in 🖥️ Terminal 1. All `npm` commands
+   stay in 🖥️ Terminal 1. After startup and Blue's integration, return them to the
    browser for ordinary city searches and listing counts; the supplied
    challenge input comes in Step 2.
 - Board outages do not block the exercise: local evidence is authoritative.
