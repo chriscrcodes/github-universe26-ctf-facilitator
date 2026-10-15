@@ -5,7 +5,7 @@ description: "Operator instructions for resetting individual participants or the
 
 ## Before the Timer
 
-Prepare individual participant repositories, Node.js 22, dependencies,
+Prepare individual participant repositories, Node.js 24 LTS, dependencies,
 Squad 1.0.0, Copilot access, `gh` authentication, and repository permissions
 before the 30-minute exercise. Participants recruit Blue, Red, and Green during
 the exercise. Do not preselect their next tasks or overwrite learned histories.
@@ -36,7 +36,7 @@ Do not expose the deliberately vulnerable training app as a public website.
   runner eligibility. EMU and organization ownership are event assumptions,
   not proof that each repository can run CodeQL. Verify the actual setup mode
   and push triggers rather than enabling CodeQL during the session.
-1. Validate Node.js 22, dependencies, pinned Squad, `gh` and Copilot access.
+1. Validate Node.js 24 LTS, dependencies, pinned Squad, `gh` and Copilot access.
   Leave recruitment to the participant. They initialize Squad and run
   `squad init --no-workflows` in 🖥️ Terminal 1 and answer No if asked to add
   `@copilot` as an autonomous team member. They run `squad doctor` in 🖥️ Terminal 1,
@@ -54,7 +54,7 @@ Do not expose the deliberately vulnerable training app as a public website.
 1. Reset or isolate board storage before each session. D1 records and capacity
   remain globally keyed by `teamId`; changing only the session ID does not
   clear old records. Confirm `/api/state` is empty before admitting participants.
-1. Rehearse near 74 concurrent participants, including starts and board reads.
+1. Rehearse at the expected peak cohort size, including starts and board reads.
   Measure initial and corrected scan tail latency using the exact template;
   a local board load test is not a CodeQL capacity test.
 
@@ -184,7 +184,7 @@ and board-only scope are the same as for an individual reset.
 
 ## Local Board Reference
 
-Install this repository's dependencies with Node.js 22 and `npm ci`, then run
+Install this repository's dependencies with Node.js 24 LTS and `npm ci`, then run
 from the facilitator repository root:
 
 ```bash
@@ -198,6 +198,10 @@ Open <http://127.0.0.1:8080>. This starts the board and its API, not the hotel
 app. No Cloudflare account, Wrangler deployment, or D1 database is needed.
 If port 8080 is occupied, use `PORT=8081 npm run board:local`.
 Set `BOARD_HOST` explicitly only when another machine must access the board.
+Set `BOARD_MAX_TEAMS` to a positive integer to enforce an operator-defined
+participant cap. Leave it unset for no application-level cap; configure the
+same variable in the Cloudflare Worker environment and redeploy to enforce it
+on the shared board.
 
 > [!IMPORTANT]
 > Local records are held in memory. Restarting the board clears every record.

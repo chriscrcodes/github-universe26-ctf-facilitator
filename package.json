@@ -4,7 +4,7 @@
   "private": true,
   "description": "GitHub Universe workshop board and facilitator operations",
   "engines": {
-    "node": ">=22"
+    "node": ">=24 <25"
   },
   "workspaces": [
     "board/server",
@@ -20,6 +20,9 @@
     "test:integration": "RUN_BOARD_INTEGRATION=1 node --test test/*.integration.mjs"
   },
   "devDependencies": {
-    "better-sqlite3": "^11.8.1"
+    "better-sqlite3": "^12.4.1"
+  },
+  "allowScripts": {
+    "better-sqlite3": true
   }
 }

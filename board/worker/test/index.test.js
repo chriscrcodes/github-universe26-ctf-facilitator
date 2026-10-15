@@ -6,13 +6,14 @@ import app, { createEventRateLimiter, resolveSessionId, validEvent } from "../sr
 
 let workerSequence = 0;
 
-async function withWorker(fn, { operatorKey = "secret", beforeRun = async () => {} } = {}) {
+async function withWorker(fn, { operatorKey = "secret", beforeRun = async () => {}, maxTeams } = {}) {
   const database = new Database(":memory:");
   try {
     for (const migration of ["0001_init.sql", "0002_timing.sql", "0003_ci_completion.sql"]) {
       database.exec(await readFile(new URL(`../migrations/${migration}`, import.meta.url), "utf8"));
     }
     const env = { BOARD_OPERATOR_KEY: operatorKey, BOARD_TOKEN: `worker-reset-${workerSequence++}`,
+      ...(maxTeams === undefined ? {} : { BOARD_MAX_TEAMS: String(maxTeams) }),
       BOARD_SESSION_ID: "universe-2026", BOARD_DB: {
       prepare(sql) {
         const statement = database.prepare(sql);
@@ -168,9 +169,9 @@ test("worker deployment config uses the requested Cloudflare name", async () => 
   assert.match(config.d1_databases[0].database_id, /^[0-9a-f-]{36}$/);
 });
 
-test("worker rate limiter permits seventy-four registrations behind one NAT", () => {
+test("worker rate limiter permits a large cohort behind one NAT", () => {
   const limiter = createEventRateLimiter();
-  for (let index = 0; index < 74; index += 1) {
+  for (let index = 0; index < 100; index += 1) {
     assert.equal(limiter.take({
       ip: "192.0.2.60",
       source: "participant",
@@ -178,6 +179,25 @@ test("worker rate limiter permits seventy-four registrations behind one NAT", ()
       token: "shared-token",
     }), true, `registration ${index + 1}`);
   }
+});
+
+test("worker accepts cohorts above the former fixed capacity", async () => {
+  await withWorker(async (_env, send) => {
+    for (let index = 0; index < 100; index += 1) {
+      const response = await send("started", `large-cohort-${index}`);
+      assert.equal(response.status, 201, `registration ${index + 1}`);
+    }
+  });
+});
+
+test("worker enforces an optional configured participant capacity", async () => {
+  await withWorker(async (_env, send) => {
+    assert.equal((await send("started", "limited-one")).status, 201);
+    assert.equal((await send("started", "limited-two")).status, 201);
+    const overflow = await send("started", "limited-overflow");
+    assert.equal(overflow.status, 409);
+    assert.deepEqual(await overflow.json(), { error: "board capacity reached" });
+  }, { maxTeams: 2 });
 });
 
 test("worker rate limiter throttles one abusive participant identity", () => {

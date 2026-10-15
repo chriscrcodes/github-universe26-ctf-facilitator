@@ -251,9 +251,9 @@ test("CI completion follows the locally verified participant phases", async () =
   }, { reporterToken: "participant-token" });
 });
 
-test("board retains its seventy-four-team capacity without evicting registered squads", async () => {
+test("board accepts cohorts above the former fixed capacity", async () => {
   await withBoard(async (baseUrl) => {
-    for (let index = 0; index < 74; index += 1) {
+    for (let index = 0; index < 100; index += 1) {
       const response = await fetch(`${baseUrl}/api/events`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-forwarded-for": "192.0.2.60" },
@@ -267,25 +267,43 @@ test("board retains its seventy-four-team capacity without evicting registered s
       });
       assert.equal(response.status, 201);
     }
-    const overflow = await fetch(`${baseUrl}/api/events`, {
+    const state = await (await fetch(`${baseUrl}/api/state`)).json();
+    assert.equal(state.teams.length, 100);
+    assert.ok(state.teams.some((team) => team.teamId === "capacity-0"));
+    assert.ok(state.teams.every((team) => team.ciStatus === "pending"));
+  });
+});
+
+test("board enforces an optional configured participant capacity", async () => {
+  await withBoard(async (baseUrl) => {
+    for (let index = 0; index < 2; index += 1) {
+      const response = await fetch(`${baseUrl}/api/events`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          sessionId: "universe-2026",
+          teamId: `limited-${index}`,
+          alias: `Team ${index}`,
+          phase: "started",
+          source: "participant",
+        }),
+      });
+      assert.equal(response.status, 201);
+    }
+    const response = await fetch(`${baseUrl}/api/events`, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-forwarded-for": "192.0.2.60" },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({
         sessionId: "universe-2026",
-        teamId: "capacity-75",
+        teamId: "limited-overflow",
         alias: "Overflow Team",
         phase: "started",
         source: "participant",
       }),
     });
-    assert.equal(overflow.status, 409);
-    assert.deepEqual(await overflow.json(), { error: "board capacity reached" });
-
-    const state = await (await fetch(`${baseUrl}/api/state`)).json();
-    assert.equal(state.teams.length, 74);
-    assert.ok(state.teams.some((team) => team.teamId === "capacity-0"));
-    assert.ok(state.teams.every((team) => team.ciStatus === "pending"));
-  });
+    assert.equal(response.status, 409);
+    assert.deepEqual(await response.json(), { error: "board capacity reached" });
+  }, { maxTeams: 2 });
 });
 
 test("board throttles an abusive burst for one participant identity", async () => {

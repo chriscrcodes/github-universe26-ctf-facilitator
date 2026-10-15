@@ -15,6 +15,15 @@ function jsonError(res, status, error) {
   return res.status(status).json({ error });
 }
 
+function resolveMaxTeams(value) {
+  if (value === undefined || value === null || value === "") return null;
+  const maxTeams = Number(value);
+  if (!Number.isSafeInteger(maxTeams) || maxTeams < 1) {
+    throw new Error("BOARD_MAX_TEAMS must be a positive integer.");
+  }
+  return maxTeams;
+}
+
 function getIpAddress(req) {
   const forwarded = req.headers["x-forwarded-for"];
   if (typeof forwarded === "string" && forwarded.trim()) {
@@ -158,6 +167,7 @@ function createBoard(options = {}) {
   const sessionId = options.sessionId || process.env.BOARD_SESSION_ID || "universe-2026";
   const reporterToken = options.reporterToken ?? process.env.BOARD_TOKEN ?? "";
   const operatorKey = options.operatorKey ?? process.env.BOARD_OPERATOR_KEY ?? "";
+  const maxTeams = resolveMaxTeams(options.maxTeams === undefined ? process.env.BOARD_MAX_TEAMS : options.maxTeams);
   const defaultPort = Number(options.port || process.env.PORT || 8080);
   const host = options.host ?? process.env.BOARD_HOST;
   const teams = new Map();
@@ -209,7 +219,7 @@ function createBoard(options = {}) {
       }
     } else if (incoming.phase !== "started") {
       return jsonError(res, 409, "team must register with started");
-    } else if (teams.size >= 74) {
+    } else if (maxTeams !== null && teams.size >= maxTeams) {
       return jsonError(res, 409, "board capacity reached");
     }
 
@@ -305,4 +315,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createBoard, createEventRateLimiter, validEvent };
+module.exports = { createBoard, createEventRateLimiter, resolveMaxTeams, validEvent };

@@ -83,33 +83,30 @@ test("participants use GitHub avatars and show the first three handle characters
   assert.equal(avatarUrlFor("octo cat"), "https://github.com/octo%20cat.png?size=64");
 });
 
-test("a single Arcade level lays out seventy-four teams at distinct readable positions", () => {
-  const teams = Array.from({ length: 74 }, (_, index) => ({
+test("a single Arcade level lays out large cohorts without truncation", () => {
+  const cohortSize = 100;
+  const teams = Array.from({ length: cohortSize }, (_, index) => ({
     teamId: `team-${String(index).padStart(2, "0")}`,
     phase: "red",
   }));
   const positions = [...formationPositions(teams, ARCADE_LEVELS).values()];
 
-  assert.equal(positions.length, 74);
-  assert.equal(new Set(positions.map(({ x, y }) => `${x}:${y}`)).size, 74);
+  assert.equal(positions.length, cohortSize);
+  assert.equal(new Set(positions.map(({ x, y }) => `${x}:${y}`)).size, cohortSize);
   assert.ok(positions.every(({ x, y }) => x >= 0 && x <= 100 && y >= 0 && y <= 100));
 });
 
-test("every formation stays inside its Arcade level at full capacity", () => {
+test("large formations stay inside their Arcade level", () => {
   for (const phase of MISSION_PHASES) {
     const details = ARCADE_LEVELS[phase];
-    const teams = Array.from({ length: 74 }, (_, index) => ({
+    const cohortSize = 100;
+    const teams = Array.from({ length: cohortSize }, (_, index) => ({
       teamId: `team-${String(index).padStart(2, "0")}`,
       phase,
     }));
     const positions = [...formationPositions(teams, ARCADE_LEVELS).values()];
-    const columns = new Set(positions.map(({ x }) => x.toFixed(4)));
 
-    assert.equal(positions.length, 74, `${phase} must place every team`);
-    assert.ok(
-      columns.size <= details.formation.maxColumns,
-      `${phase} must not exceed ${details.formation.maxColumns} columns`,
-    );
+    assert.equal(positions.length, cohortSize, `${phase} must place every team`);
     assert.ok(
       positions.every(({ x, y }) =>
         Math.abs(x - details.x) <= details.formation.width / 2 + 1e-9 &&

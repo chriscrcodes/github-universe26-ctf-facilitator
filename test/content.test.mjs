@@ -17,6 +17,16 @@ test("facilitator owns board dependencies, tests, and reset commands", async () 
   }
 });
 
+test("reset workflow supports confirmed whole-board and participant resets", async () => {
+  const workflow = await read(".github/workflows/reset-board.yml");
+  assert.match(workflow, /reset_scope:[\s\S]*?type: choice[\s\S]*?- participant[\s\S]*?- all/);
+  assert.match(workflow, /participant_id:[\s\S]*?Exact participant GitHub login\/teamId/);
+  assert.match(workflow, /Type RESET to confirm the selected deletion/);
+  assert.match(workflow, /reset-board\.sh --participant "\$PARTICIPANT_ID"/);
+  assert.match(workflow, /reset-board\.sh --all/);
+  assert.match(workflow, /PARTICIPANT_ID.*Leave participant_id empty/s);
+});
+
 test("facilitator pages have metadata, working local links and required presentation assets", async () => {
   const files = await readdir(root);
   assert.ok(files.includes("FACILITATOR.md"));

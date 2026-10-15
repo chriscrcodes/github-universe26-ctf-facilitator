@@ -100,9 +100,11 @@ test("deployment resolves the worker from the facilitator repository without a p
   try {
     const bin = path.join(directory, "bin");
     await mkdir(bin);
-    await writeFile(path.join(bin, "npx"), '#!/usr/bin/env node\nconsole.log(JSON.stringify({cwd:process.cwd(),args:process.argv.slice(2)}));\n', { mode: 0o755 });
+    const wrangler = path.join(bin, "wrangler");
+    await writeFile(wrangler, '#!/usr/bin/env node\nconsole.log(JSON.stringify({cwd:process.cwd(),args:process.argv.slice(2)}));\n', { mode: 0o755 });
     const result = await runOperator("facilitator/facilitator-kit/cloudflare/deploy-board.sh", [], {
-      PATH: `${bin}:${process.env.PATH}`, WORKSHOP_REPO: path.join(directory, "absent-participant"),
+      PATH: `${bin}:${process.env.PATH}`, WRANGLER_BIN: wrangler,
+      WORKSHOP_REPO: path.join(directory, "absent-participant"),
     }, "DEPLOY\n");
     assert.equal((result.stdout.match(/board\/worker/g) || []).length, 3);
     assert.match(result.stdout, /migrations/);

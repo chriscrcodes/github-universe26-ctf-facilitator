@@ -3,8 +3,19 @@ name: Reset board
 on:
   workflow_dispatch:
     inputs:
+      reset_scope:
+        description: Choose whether to reset one participant or the entire board
+        required: true
+        type: choice
+        options:
+          - participant
+          - all
+      participant_id:
+        description: Exact participant GitHub login/teamId shown on the board (required for participant reset)
+        required: false
+        type: string
       confirmation:
-        description: Type RESET to delete every team record
+        description: Type RESET to confirm the selected deletion
         required: true
         type: string
 
@@ -22,10 +33,31 @@ jobs:
         env:
           BOARD_URL: ${{ vars.BOARD_URL }}
           BOARD_OPERATOR_KEY: ${{ secrets.BOARD_OPERATOR_KEY }}
+          RESET_SCOPE: ${{ inputs.reset_scope }}
+          PARTICIPANT_ID: ${{ inputs.participant_id }}
           RESET_CONFIRMATION: ${{ inputs.confirmation }}
         run: |
           if [[ -z "$BOARD_OPERATOR_KEY" ]]; then
             echo "::error::The BOARD_OPERATOR_KEY secret is not configured."
             exit 1
           fi
-          bash facilitator/facilitator-kit/cloudflare/reset-board.sh
+          case "$RESET_SCOPE" in
+            participant)
+              if [[ -z "${PARTICIPANT_ID//[[:space:]]/}" ]]; then
+                echo "::error::Enter the participant GitHub login/teamId to reset."
+                exit 1
+              fi
+              bash facilitator/facilitator-kit/cloudflare/reset-board.sh --participant "$PARTICIPANT_ID"
+              ;;
+            all)
+              if [[ -n "${PARTICIPANT_ID//[[:space:]]/}" ]]; then
+                echo "::error::Leave participant_id empty when resetting the entire board."
+                exit 1
+              fi
+              bash facilitator/facilitator-kit/cloudflare/reset-board.sh --all
+              ;;
+            *)
+              echo "::error::Choose participant or all."
+              exit 1
+              ;;
+          esac

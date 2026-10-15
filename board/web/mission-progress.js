@@ -1,5 +1,3 @@
-export const MAX_FORMATION_TEAMS = 74;
-
 // Up to this many squads in one zone, the formation stays a single column so
 // their name labels stack vertically instead of colliding side by side.
 export const LABELLED_FORMATION_MAX = 3;
@@ -79,26 +77,21 @@ export function formationPositions(teams, details) {
       .slice()
       .sort((left, right) => left.teamId.localeCompare(right.teamId));
     const anchor = details[phase];
-    // A wide, shallow zone — an arcade platform — fills its row before it
-    // stacks a new one; a square zone grows as a square.
+    // Match the grid's shape to the phase zone and let it grow with the cohort.
     const columns = phaseTeams.length <= LABELLED_FORMATION_MAX
       ? 1
       : Math.min(
-        anchor.formation.maxColumns ?? Number.POSITIVE_INFINITY,
-        anchor.formation.fillRows
-          ? phaseTeams.length
-          : Math.max(1, Math.ceil(Math.sqrt(phaseTeams.length))),
+        phaseTeams.length,
+        Math.max(1, Math.ceil(Math.sqrt(
+          phaseTeams.length * anchor.formation.width / anchor.formation.height,
+        ))),
       );
     const rows = Math.ceil(phaseTeams.length / columns);
-    // Spacing is a fixed pitch sized for a full house, so a handful of squads
-    // clusters tightly instead of being stretched across the whole footprint.
-    const maxColumns = Math.min(anchor.formation.maxColumns ?? MAX_FORMATION_TEAMS, MAX_FORMATION_TEAMS);
-    const maxRows = Math.ceil(MAX_FORMATION_TEAMS / maxColumns);
-    const columnPitch = maxColumns > 1 ? anchor.formation.width / (maxColumns - 1) : 0;
+    const columnPitch = columns > 1 ? anchor.formation.width / (columns - 1) : 0;
     // A single labelled column needs room for the name plate under each sprite.
     const rowPitch = columns === 1
       ? LABELLED_ROW_PITCH
-      : (maxRows > 1 ? anchor.formation.height / (maxRows - 1) : 0);
+      : (rows > 1 ? anchor.formation.height / (rows - 1) : 0);
 
     phaseTeams.forEach((team, index) => {
       const column = index % columns;

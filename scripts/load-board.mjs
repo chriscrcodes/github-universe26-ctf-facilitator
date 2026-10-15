@@ -1,6 +1,9 @@
 import { BOARD_URL, request } from "../test/http.mjs";
 
-const teams = Math.min(74, Math.max(1, Number(process.env.TEAMS || 74)));
+const teams = Number(process.env.TEAMS ?? 25);
+if (!Number.isSafeInteger(teams) || teams < 1) {
+  throw new Error("TEAMS must be a positive integer.");
+}
 const sessionId = process.env.BOARD_SESSION_ID || process.env.SESSION_ID;
 if (!sessionId) throw new Error("Set BOARD_SESSION_ID to the isolated rehearsal board's session ID.");
 const phases = ["started", "red", "purple", "green", "blue"];

@@ -124,6 +124,12 @@ function resolveSessionId(env = {}, now = new Date()) {
   return `${year}${month}${day}`;
 }
 
+function resolveMaxTeams(value) {
+  if (value === undefined || value === null || value === "") return null;
+  const maxTeams = Number(value);
+  return Number.isSafeInteger(maxTeams) && maxTeams > 0 ? maxTeams : undefined;
+}
+
 function validEvent(payload, sessionId) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return "payload must be a JSON object";
@@ -264,8 +270,12 @@ app.post("/api/events", async (c) => {
   } else if (incoming.phase !== "started") {
     return jsonError(c, 409, "team must register with started");
   } else {
+    const maxTeams = resolveMaxTeams(c.env.BOARD_MAX_TEAMS);
+    if (maxTeams === undefined) {
+      return jsonError(c, 500, "invalid BOARD_MAX_TEAMS");
+    }
     const countRow = await c.env.BOARD_DB.prepare("SELECT COUNT(*) AS count FROM teams").first();
-    if (Number(countRow?.count || 0) >= 74) {
+    if (maxTeams !== null && Number(countRow?.count || 0) >= maxTeams) {
       return jsonError(c, 409, "board capacity reached");
     }
   }
@@ -369,6 +379,7 @@ export default app;
 export {
   constantTimeEqual,
   createEventRateLimiter,
+  resolveMaxTeams,
   resolveSessionId,
   validEvent,
 };

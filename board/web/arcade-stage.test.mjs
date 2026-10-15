@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MISSION_PHASES, MAX_FORMATION_TEAMS, formationPositions } from "./mission-progress.js";
+import { MISSION_PHASES, formationPositions } from "./mission-progress.js";
 import {
   ARCADE_LEVELS,
   ARCADE_FLAG,
@@ -39,24 +39,23 @@ test("platforms narrow as the climb rises and the flag crowns the summit", () =>
   assert.ok(ARCADE_FLAG.y < levels.at(-1).y, "the flag must sit above the summit platform");
 });
 
-test("a full house stays on its platform at every level", () => {
+test("large cohorts stay on their platform at every level", () => {
+  const cohortSize = 100;
   for (const phase of MISSION_PHASES) {
-    const teams = Array.from({ length: MAX_FORMATION_TEAMS }, (_, index) => ({
+    const teams = Array.from({ length: cohortSize }, (_, index) => ({
       teamId: `team-${String(index).padStart(2, "0")}`,
       phase,
     }));
     const level = ARCADE_LEVELS[phase];
     const positions = [...formationPositions(teams, ARCADE_LEVELS).values()];
-    assert.equal(positions.length, MAX_FORMATION_TEAMS);
+    assert.equal(positions.length, cohortSize);
     const left = level.platform.left;
     const right = level.platform.left + level.platform.width;
     for (const position of positions) {
       assert.ok(position.x >= left && position.x <= right, `${phase} sprite left the platform at x=${position.x}`);
       assert.ok(Math.abs(position.y - level.y) <= level.formation.height / 2 + 0.001, `${phase} sprite left its band`);
     }
-    // A wide platform fills its row before stacking, so the crowd stays shallow.
-    const columns = new Set(positions.map((position) => position.x.toFixed(3)));
-    assert.equal(columns.size, level.formation.maxColumns);
+    assert.equal(new Set(positions.map(({ x, y }) => `${x}:${y}`)).size, cohortSize);
   }
 });
 

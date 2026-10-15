@@ -9,7 +9,6 @@ import {
 import { ARCADE_LEVELS, levelFourProgress } from "./arcade-stage.js";
 
 const POLL_INTERVAL_MS = 2_000;
-const MAX_TEAMS = 74;
 
 const stageElement = document.querySelector("#arcade-stage");
 const arcadeProgress = document.querySelector("#arcade-progress");
@@ -93,6 +92,13 @@ function renderStage(teams) {
       avatar.height = 64;
       avatar.loading = "lazy";
       avatar.referrerPolicy = "no-referrer";
+      avatar.addEventListener("error", () => {
+        const fallback = document.createElement("span");
+        fallback.className = "team-marker__fallback";
+        fallback.textContent = team.name.slice(0, 2).toUpperCase();
+        fallback.setAttribute("aria-hidden", "true");
+        avatar.replaceWith(fallback);
+      }, { once: true });
       const label = document.createElement("span");
       label.className = "team-marker__label";
       marker.append(avatar, label);
@@ -187,8 +193,7 @@ async function pollState() {
     latestTeams = teamsFrom(await response.json())
       .map(normalizeTeam)
       .filter(Boolean)
-      .sort((left, right) => left.handle.localeCompare(right.handle))
-      .slice(0, MAX_TEAMS);
+      .sort((left, right) => left.handle.localeCompare(right.handle));
     render(latestTeams);
     statusElement.textContent = "Live board connected";
     statusElement.dataset.tone = "ok";

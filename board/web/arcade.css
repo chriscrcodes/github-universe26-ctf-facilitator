@@ -80,7 +80,7 @@
     0 6px 0 rgba(4, 3, 12, .6);
 }
 
-/* Level plates live in a dedicated right lane, outside the 74-sprite crowd. */
+/* Level plates live in a dedicated right lane, outside the team formations. */
 .arcade__plate {
   position: absolute; left: 79.5%; top: var(--plate-top); width: 18.5%;
   display: grid; grid-template-columns: auto auto; gap: 0 .5rem; align-items: center;
@@ -172,6 +172,21 @@
   height: 24px;
   box-shadow: 0 0 9px rgba(255, 255, 255, .32), 2px 2px 0 rgba(4, 3, 12, .5);
 }
+.arcade .team-marker__fallback {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 2px solid var(--github-white);
+  border-radius: 50%;
+  color: var(--github-white);
+  background: #24292f;
+  box-shadow: 0 0 9px rgba(255, 255, 255, .32), 2px 2px 0 rgba(4, 3, 12, .5);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
 .arcade .team-marker__label {
   width: 2.2rem; margin-top: .2rem; padding: .05rem .15rem;
   overflow: hidden;
@@ -180,12 +195,31 @@
   border: 1px solid var(--github-gray);
 }
 
+body[data-density="full"] .arcade .team-marker__sprite,
+body[data-density="full"] .arcade .team-marker__fallback {
+  width: 16px;
+  height: 16px;
+}
+body[data-density="full"] .arcade .team-marker__fallback { font-size: 7px; }
+body[data-density="full"] .arcade .team-marker__label { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   .arcade .team-marker { transition: none; }
   .arcade__flag-banner, .arcade__flag::before { animation: none; }
 }
 
 @container (max-width: 700px) {
+  .arcade .team-marker { display: none; }
+  .arcade__plate {
+    left: 78%;
+    width: 20%;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 .15rem;
+    padding: .15rem;
+    border-width: 1px;
+  }
+  .arcade__plate-name,
   .arcade__plate-cue { display: none; }
-  .arcade__plate { left: 77%; width: 21%; }
+  .arcade__plate-level { font-size: .58em; }
+  .arcade__plate-count { min-width: 1.4em; padding: .05rem; font-size: .68em; }
 }
