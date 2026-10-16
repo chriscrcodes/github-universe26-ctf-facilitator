@@ -102,7 +102,7 @@ settings to manufacture completion. GitHub queue and scan time is not guaranteed
 | CLI identifier | Meaning | Required evidence |
 | --- | --- | --- |
 | `started` | Team registered | Participant registration |
-| `red` | Initial challenge delivery | Normal search, exact synthetic exposure receipt and pushed `main` |
+| `red` | Initial challenge delivery | Normal search, exact synthetic exposure receipt and pushed `feature/city-search` |
 | `purple` | Security review | Actual CodeQL finding reviewed by the participant |
 | `green` | Verified correction | Approved scope and passing local verification |
 | `blue` | Corrected delivery | Regression evidence and pushed correction |
