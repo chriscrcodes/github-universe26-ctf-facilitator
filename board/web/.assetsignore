@@ -1,0 +1,3 @@
+# Keep test and tooling files out of the published board.
+*.test.mjs
+package.json
