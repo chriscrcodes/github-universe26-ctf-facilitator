@@ -14,33 +14,19 @@
           <p class="eyebrow">GitHub Universe · Blue Team Capture the Flag</p>
           <h1>Mission <span>Capture the Flag</span></h1>
         </div>
-        <ol class="phase-rail" aria-label="Mission phases in order">
-          <li class="phase-rail__step" data-phase="red">
-            <b class="phase-rail__badge">1</b>
-            <span class="phase-rail__squad">Blue</span>
-            <span class="phase-rail__title">Initial delivery</span>
-            <span class="phase-rail__count" data-phase-count="red">0</span>
-          </li>
-          <li class="phase-rail__step" data-phase="purple">
-            <b class="phase-rail__badge">2</b>
-            <span class="phase-rail__squad">Red</span>
-            <span class="phase-rail__title">CodeQL review</span>
-            <span class="phase-rail__count" data-phase-count="purple">0</span>
-          </li>
-          <li class="phase-rail__step" data-phase="green">
-            <b class="phase-rail__badge">3</b>
-            <span class="phase-rail__squad">Blue</span>
-            <span class="phase-rail__title">Verified correction</span>
-            <span class="phase-rail__count" data-phase-count="green">0</span>
-          </li>
-          <li class="phase-rail__step" data-phase="blue">
-            <b class="phase-rail__badge">4</b>
-            <span class="phase-rail__squad">Blue</span>
-            <span class="phase-rail__title">Corrected delivery</span>
-            <span class="phase-rail__title">CodeQL pending or clean</span>
-            <span class="phase-rail__count" data-phase-count="blue">0</span>
-          </li>
-        </ol>
+        <section class="capture-bar" aria-labelledby="capture-bar-title">
+          <div class="capture-bar__score">
+            <h2 id="capture-bar-title" class="capture-bar__title">Flags captured</h2>
+            <b id="capture-gauge" class="capture-bar__gauge" aria-hidden="true"></b>
+            <p id="capture-count" class="capture-bar__count">0 / 0 flags</p>
+          </div>
+          <div class="capture-bar__feed">
+            <p class="capture-bar__label">Latest captures</p>
+            <ol id="capture-feed" class="capture-feed" aria-live="polite">
+              <li class="capture-feed__empty">No flag captured yet</li>
+            </ol>
+          </div>
+        </section>
         <div class="board-status">
           <p id="board-status" aria-live="polite">Connecting to board…</p>
           <p id="team-count">0 active squads</p>
@@ -52,10 +38,6 @@
         <div id="arcade-stage" class="arcade" role="img" aria-label="Arcade climb with five stacked mission levels from the briefing floor to the flag, with one sprite per squad on its current level">
           <div class="arcade__sky" aria-hidden="true"></div>
 
-          <div class="arcade__hud" aria-hidden="true">
-            <p class="arcade__hud-item"><span>Progress</span><b id="arcade-progress" class="arcade__gauge" data-level="0"></b></p>
-            <p class="arcade__hud-item"><span>Flag</span><b id="arcade-flag-status">0 / 0 squads at LV4</b></p>
-          </div>
 
           <div class="arcade__summit" aria-hidden="true"></div>
           <div class="arcade__flag" aria-hidden="true">
@@ -66,8 +48,13 @@
                 alt=""
               />
             </div>
-            <span class="arcade__flag-caption">Capture the Flag</span>
+            <span class="arcade__flag-caption">Capture the Flag <b class="arcade__flag-count" data-phase-count="flag">0</b></span>
           </div>
+
+          <div id="arcade-burst" class="arcade__burst" aria-hidden="true"></div>
+          <p id="arcade-capture-banner" class="arcade__capture-banner" aria-live="assertive" hidden>
+            Flag captured · <b></b>
+          </p>
 
           <div class="arcade__ladder arcade__ladder--0" aria-hidden="true"><span>▲</span></div>
           <div class="arcade__ladder arcade__ladder--1" aria-hidden="true"><span>▲</span></div>
@@ -131,15 +118,19 @@
           <h3 id="collective-progress-title">Room progress</h3>
           <dl class="collective-progress__stats">
             <div>
-              <dt>Reviewing</dt>
+              <dt>Reviewing <small>LV0–LV2</small></dt>
               <dd id="collective-investigating">0</dd>
             </div>
             <div>
-              <dt>Fixing</dt>
+              <dt>Fixing <small>LV3</small></dt>
               <dd id="collective-fixing">0</dd>
             </div>
             <div>
-              <dt>CodeQL clean</dt>
+              <dt>Awaiting CodeQL <small>LV4</small></dt>
+              <dd id="collective-shipped">0</dd>
+            </div>
+            <div>
+              <dt>CodeQL clean <small>Flag</small></dt>
               <dd id="collective-complete">0</dd>
             </div>
           </dl>

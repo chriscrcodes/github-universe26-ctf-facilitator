@@ -34,28 +34,6 @@
   opacity: .8;
 }
 
-/* ---------- HUD ---------- */
-.arcade__hud {
-  position: absolute; z-index: 9; top: 2.5%; left: 2%;
-  display: grid; gap: .3rem;
-  padding: .45rem .7rem;
-  border: 2px solid rgba(255, 205, 60, .6);
-  background: rgba(4, 3, 12, .82);
-}
-.arcade__hud-item { display: flex; align-items: center; gap: .55rem; margin: 0; }
-.arcade__hud-item span { color: #8d84c4; font-size: .62em; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-.arcade__hud-item b { color: var(--universe-gold); font-size: .82em; font-weight: 800; }
-
-/* Progress gauge: low while few squads have reached Blue, green as they finish. */
-.arcade__gauge {
-  display: block; width: 9em; height: .8em;
-  border: 2px solid #3b3568;
-  background:
-    linear-gradient(90deg, var(--phase-green) calc(var(--fill, 0) * 1%), #241d45 0) no-repeat;
-}
-.arcade__gauge[data-level="low"] { background: linear-gradient(90deg, var(--phase-red) calc(var(--fill, 0) * 1%), #241d45 0) no-repeat; }
-.arcade__gauge[data-level="mid"] { background: linear-gradient(90deg, #ffa020 calc(var(--fill, 0) * 1%), #241d45 0) no-repeat; }
-
 /* ---------- Levels ---------- */
 .arcade__level {
   --accent: var(--phase-red);
@@ -115,10 +93,11 @@
 .arcade__ladder--2 { left: 65%; top: 43%; height: 17%; }
 .arcade__ladder--3 { left: 62%; top: 26.5%; height: 17%; }
 
-/* The flag needs ground: a short block past the summit, so the last climb
-   reads as "one more step" rather than a banner floating in the sky. */
+/* The flag needs ground: a short block in the top-left corner, one hop past
+   the summit platform, so the last step reads as "one more jump" rather than
+   a banner floating in the sky. Geometry mirrors ARCADE_FLAG. */
 .arcade__summit {
-  position: absolute; z-index: 4; left: 66%; top: 20%; width: 12%; height: 3.4%;
+  position: absolute; z-index: 4; left: 8%; top: 20%; width: 14%; height: 3.4%;
   background:
     linear-gradient(180deg, #7d74b4 0 22%, #564e8a 22% 76%, #332d5e 76% 100%),
     repeating-linear-gradient(90deg, transparent 0 30px, #332d5e 30px 32px);
@@ -127,7 +106,7 @@
 
 /* ---------- The flag ---------- */
 .arcade__flag {
-  position: absolute; z-index: 8; left: 72%; top: 11%;
+  position: absolute; z-index: 8; left: 15%; top: 11%;
   display: grid; justify-items: center;
   transform: translate(-50%, -50%);
 }
@@ -157,59 +136,116 @@
   background: #39ff88;
   box-shadow: 0 0 18px rgba(57, 255, 136, .9);
 }
+.arcade__flag-count {
+  margin-left: .35em; padding: 0 .35em;
+  color: #39ff88;
+  background: #06040f;
+}
 @keyframes arcade-wave { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-10deg); } }
 @keyframes arcade-halo { 0%, 100% { opacity: .5; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.16); } }
 
-/* ---------- Squad sprites ---------- */
+/* ---------- Squad sprites ----------
+   `board.js` sets --sprite from the stage size, so sprites shrink with the
+   screen instead of piling up. Feet stand on the marker's (--x, --y). */
 .arcade .team-marker {
   position: absolute; z-index: 7; left: var(--x); top: var(--y);
   display: grid; justify-items: center;
   transform: translate(-50%, -100%);
-  transition: left 1.2s steps(8, end), top 1.2s steps(8, end);
 }
-.arcade .team-marker__sprite {
-  width: 24px;
-  height: 24px;
+.arcade .team-marker__sprite,
+.arcade .team-marker__fallback {
+  width: var(--sprite, 24px);
+  height: var(--sprite, 24px);
+  border-width: max(1px, calc(var(--sprite, 24px) / 12));
   box-shadow: 0 0 9px rgba(255, 255, 255, .32), 2px 2px 0 rgba(4, 3, 12, .5);
 }
 .arcade .team-marker__fallback {
   display: grid;
-  width: 24px;
-  height: 24px;
   place-items: center;
-  border: 2px solid var(--github-white);
+  border-style: solid;
+  border-color: var(--github-white);
   border-radius: 50%;
   color: var(--github-white);
   background: #24292f;
-  box-shadow: 0 0 9px rgba(255, 255, 255, .32), 2px 2px 0 rgba(4, 3, 12, .5);
   font-family: ui-sans-serif, system-ui, sans-serif;
-  font-size: 9px;
+  font-size: calc(var(--sprite, 24px) * .38);
   font-weight: 800;
   line-height: 1;
 }
 .arcade .team-marker__label {
-  width: 2.2rem; margin-top: .2rem; padding: .05rem .15rem;
+  display: none;
+  width: calc(var(--sprite, 24px) * 1.6); margin-top: .15em; padding: 0 .1em;
   overflow: hidden;
-  color: var(--github-white); font-family: ui-monospace, monospace; font-size: .58em; font-weight: 700; text-align: center; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--github-white); font-family: ui-monospace, monospace; font-size: calc(var(--sprite, 24px) * .4); font-weight: 700; line-height: 1.3; text-align: center; text-overflow: ellipsis; white-space: nowrap;
   background: rgba(4, 3, 12, .88);
   border: 1px solid var(--github-gray);
 }
+.arcade .team-marker[data-labelled="true"] .team-marker__label { display: block; }
 
-body[data-density="full"] .arcade .team-marker__sprite,
-body[data-density="full"] .arcade .team-marker__fallback {
-  width: 16px;
-  height: 16px;
+/* ---------- Flag capture ---------- */
+/* A captor walks in front of the flag so the room sees it arrive. */
+.arcade .team-marker--capturing { z-index: 10; }
+.arcade .team-marker--victory { animation: arcade-victory-jump .45s steps(4, end) 5; }
+.arcade .team-marker--victory .team-marker__sprite,
+.arcade .team-marker--victory .team-marker__fallback {
+  border-color: #39ff88;
+  box-shadow: 0 0 14px #39ff88, 0 0 30px rgba(57, 255, 136, .8);
 }
-body[data-density="full"] .arcade .team-marker__fallback { font-size: 7px; }
-body[data-density="full"] .arcade .team-marker__label { display: none; }
+.arcade .team-marker--leaving { animation: arcade-fade-out .7s steps(6, end) forwards; }
+
+/* Pixel confetti: two layers of square sparks thrown out from the flag. */
+.arcade__burst {
+  position: absolute; z-index: 9; left: 15%; top: 14%;
+  width: .5em; height: .5em;
+  pointer-events: none;
+}
+.arcade__burst::before,
+.arcade__burst::after {
+  position: absolute; inset: 0;
+  opacity: 0;
+  content: "";
+}
+.arcade__burst::before {
+  box-shadow:
+    -6em -4em 0 #39ff88, 6em -4em 0 var(--universe-gold), -8em 1em 0 var(--phase-red), 8em 1em 0 var(--phase-blue),
+    -3em -7em 0 var(--phase-purple), 3em -7em 0 #39ff88, -5em 5em 0 var(--universe-gold), 5em 5em 0 var(--phase-red),
+    0 -8em 0 var(--github-white), -10em -2em 0 var(--phase-blue), 10em -2em 0 var(--phase-purple), 0 6em 0 #39ff88;
+}
+.arcade__burst::after {
+  box-shadow:
+    -4em -2em 0 var(--universe-gold), 4em -2em 0 var(--phase-blue), -6em 3em 0 #39ff88, 6em 3em 0 var(--phase-purple),
+    -2em -5em 0 var(--phase-red), 2em -5em 0 var(--github-white), -7em -6em 0 var(--phase-blue), 7em -6em 0 #39ff88;
+}
+.arcade__burst[data-active="true"]::before { animation: arcade-confetti 1.4s steps(7, end) 2; }
+.arcade__burst[data-active="true"]::after { animation: arcade-confetti 1.4s steps(7, end) .35s 2; }
+
+.arcade__capture-banner {
+  position: absolute; z-index: 11; left: 50%; top: 4%;
+  margin: 0; padding: .35em .9em;
+  border: 3px solid #06040f; outline: 3px solid #39ff88;
+  color: var(--github-black); font-size: 1.15em; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  background: #39ff88;
+  box-shadow: 0 0 28px rgba(57, 255, 136, .95), 6px 6px 0 rgba(4, 3, 12, .7);
+  transform: translateX(-50%);
+}
+.arcade__capture-banner[data-show="true"] { animation: arcade-banner-in .4s steps(4, end); }
+
+@keyframes arcade-victory-jump { 0%, 100% { translate: 0 0; } 50% { translate: 0 -60%; } }
+@keyframes arcade-fade-out { to { opacity: 0; translate: 0 -40%; } }
+@keyframes arcade-confetti {
+  0% { opacity: 1; transform: scale(.1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.2) translateY(2em); }
+}
+@keyframes arcade-banner-in { from { transform: translateX(-50%) scale(.3); } to { transform: translateX(-50%) scale(1); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .arcade .team-marker { transition: none; }
   .arcade__flag-banner, .arcade__flag::before { animation: none; }
+  .arcade .team-marker--victory, .arcade__burst::before, .arcade__burst::after { animation: none; }
 }
 
 @container (max-width: 700px) {
-  .arcade .team-marker { display: none; }
+  .arcade__capture-banner { font-size: .8em; }
   .arcade__plate {
     left: 78%;
     width: 20%;
