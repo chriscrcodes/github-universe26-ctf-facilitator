@@ -5,7 +5,7 @@ description: "Operator instructions for resetting individual participants or the
 
 ## Before the Timer
 
-Prepare individual participant repositories, Node.js 24 LTS, dependencies,
+Prepare individual participant repositories, Node.js 26, dependencies,
 Squad 1.0.0, Copilot access, `gh` authentication, and repository permissions
 before the 30-minute exercise. Participants recruit Blue, Red, and Green during
 the exercise. Do not preselect their next tasks or overwrite learned histories.
@@ -36,7 +36,7 @@ Do not expose the deliberately vulnerable training app as a public website.
   runner eligibility. EMU and organization ownership are event assumptions,
   not proof that each repository can run CodeQL. Verify the actual setup mode
   and push triggers rather than enabling CodeQL during the session.
-1. Validate Node.js 24 LTS, dependencies, pinned Squad, `gh` and Copilot access.
+1. Validate Node.js 26, dependencies, pinned Squad, `gh` and Copilot access.
   Leave recruitment to the participant. They initialize Squad and run
   `squad init --no-workflows` in 🖥️ Terminal 1 and answer No if asked to add
   `@copilot` as an autonomous team member. They run `squad doctor` in 🖥️ Terminal 1,
@@ -184,7 +184,7 @@ and board-only scope are the same as for an individual reset.
 
 ## Local Board Reference
 
-Install this repository's dependencies with Node.js 24 LTS and `npm ci`, then run
+Install this repository's dependencies with Node.js 26 and `npm ci`, then run
 from the facilitator repository root:
 
 ```bash

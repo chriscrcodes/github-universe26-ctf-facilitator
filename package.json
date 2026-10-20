@@ -4,7 +4,7 @@
   "private": true,
   "description": "GitHub Universe workshop board and facilitator operations",
   "engines": {
-    "node": ">=24 <25"
+    "node": ">=26 <27"
   },
   "workspaces": [
     "board/server",
@@ -23,6 +23,9 @@
     "better-sqlite3": "^12.4.1"
   },
   "allowScripts": {
-    "better-sqlite3": true
+    "better-sqlite3": true,
+    "esbuild": true,
+    "workerd": true,
+    "fsevents": false
   }
 }

@@ -12,7 +12,7 @@ contains the hotel app, role contracts, and progress reporter only.
 
 ## Local Board Reference
 
-With Node.js 24 LTS, install this repository's dependencies using `npm ci`.
+With Node.js 26, install this repository's dependencies using `npm ci`.
 Follow the [facilitator guide](FACILITATOR.md#local-board-reference) to set
 the session and credentials, then run `npm run board:local`.
 The board opens at <http://127.0.0.1:8080>; use `PORT=8081` if that port is occupied.
